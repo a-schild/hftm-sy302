@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>sebConfigPurpose</key>
+	<integer>0</integer>
+	<key>startURL</key>
+	<string>https://moodle.hftm.ch/mod/quiz/view.php?id=559226</string>
+	<key>sendBrowserExamKey</key>
+	<true/>
+	<key>allowQuit</key>
+	<true/>
+	<key>quitURLConfirm</key>
+	<true/>
+	<key>allowDownUploads</key>
+	<true/>
+	<key>allowDownloads</key>
+	<true/>
+	<key>allowUploads</key>
+	<true/>
+	<key>showTaskBar</key>
+	<true/>
+	<key>showReloadButton</key>
+	<true/>
+	<key>showTime</key>
+	<true/>
+	<key>allowSpellCheck</key>
+	<false/>
+	<key>URLFilterEnable</key>
+	<false/>
+	<key>enablePrivateClipboard</key>
+	<false/>
+	<key>clipboardPolicy</key>
+	<integer>0</integer>
+	<key>permittedProcesses</key>
+	<array>
+		<dict>
+			<key>active</key>
+			<true/>
+			<key>allowUserToChooseApp</key>
+			<true/>
+			<key>autostart</key>
+			<false/>
+			<key>description</key>
+			<string>HeidiSQL fuer den SQL-Test (lokale MariaDB)</string>
+			<key>executable</key>
+			<string>heidisql.exe</string>
+			<key>originalName</key>
+			<string>heidisql.exe</string>
+			<key>iconInTaskbar</key>
+			<true/>
+			<key>os</key>
+			<integer>1</integer>
+			<key>path</key>
+			<string></string>
+			<key>runInBackground</key>
+			<false/>
+			<key>allowManualStart</key>
+			<true/>
+			<key>strongKill</key>
+			<false/>
+			<key>title</key>
+			<string>HeidiSQL</string>
+		</dict>
+	</array>
+</dict>
+</plist>

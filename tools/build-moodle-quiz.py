@@ -32,7 +32,8 @@ def de_fr(de: str, fr: str) -> str:
 
 
 def pre(sql: str) -> str:
-    return "<pre>" + html.escape(sql.strip()) + "</pre>"
+    # "@@" als Entity, sonst macht der Moodle-Algebra-Filter aus @@...@@ eine Formel ("SYNTAX ERROR")
+    return "<pre>" + html.escape(sql.strip()).replace("@@", "&#64;&#64;") + "</pre>"
 
 
 def table(name: str, label: str, rows: list[tuple[str, str, str]]) -> str:

@@ -43,7 +43,11 @@ Neue Aktivität **Test** im Kurs, nur für die betroffene Person sichtbar (Vorau
 
 In den Testeinstellungen unter **Safe Exam Browser** gibt es «Manuell konfigurieren». Damit lassen sich aber keine zusätzlichen Programme freigeben. Für HeidiSQL braucht es deshalb eine eigene Konfigurationsdatei: **«Ja – Eigene Konfiguration hochladen»**.
 
-### Konfigurationsdatei mit dem SEB Config Tool (Windows) erstellen
+Eine fertige Datei liegt in diesem Ordner: `SY302-SQL-Test-B.seb` (unverschlüsselte XML-Plist, HeidiSQL erlaubt, Zwischenablage frei, Down-/Uploads erlaubt, kein Quit-Passwort). Vor dem Hochladen die **Start URL** (`startURL`) auf die URL des neuen Moodle-Tests anpassen; sie enthält die Kursmodul-ID (`view.php?id=…`), die jedes Jahr anders ist. Ein Quit-Passwort lässt sich bei Bedarf im SEB Config Tool ergänzen.
+
+Im Moodle-Test zusätzlich unter **Filter** die Filter «Algebraische Notation» und «TeX-Notation» ausschalten: sonst macht Moodle aus `@@CHARACTER_SET_CLIENT` im angezeigten Script eine Formel («SYNTAX ERROR»). Im XML ab jetzt bereits entschärft.
+
+### Konfigurationsdatei mit dem SEB Config Tool (Windows) selbst erstellen
 
 | Register | Einstellung |
 |---|---|

@@ -27,8 +27,9 @@ Die Übungen weichen davon noch ab:
       `02 Task … DML-Joins` behält bewusst das englische `title`.
 - [ ] Entscheiden: Sind die Moodle-Credit-Aufgaben oder die Unterlagen massgebend? (siehe `Moodle-Abgleich.md`, Abschnitt 2)
 - [ ] Lektions-PDFs L06 und L09 (DE+FR) in Moodle ersetzen: Beziehungsanforderung jetzt wie Moodle (mind. 5x 1:N, 2x N:M).
-- [ ] SQL-Test Variante B mit SEB: `SQL Test/SEB/SY302-SQL-Test-B-moodle.xml` importieren, Test und .seb-Datei
-      nach `SQL Test/SEB/Anleitung-SEB-Moodle.md` einrichten und vor dem Prüfungstag einen Probelauf machen
-      (Import und SEB-Einstellungen sind noch nicht in Moodle bzw. mit SEB getestet).
+- [ ] SQL-Test Variante B mit SEB: Fragen importiert, Test «SQL-Test B (Veloverleih) – Safe Exam Browser» in
+      Abschnitt 07 angelegt (verborgen, SEB mit eigener .seb-Datei, Voraussetzung auf die betroffene Person).
+      Noch offen: Öffnungszeit setzen, sichtbar schalten und vor dem Prüfungstag einen Probelauf im echten SEB
+      machen (HeidiSQL starten, Zwischenablage, Download/Upload).
 - [ ] Kleinere Unstimmigkeiten in Moodle: Abschnittstitel 09 (Datenschutz), Lernziele 04 und 06,
       «Security in Webprojects» doppelt (12/13), Programm °1/°2 verweisen auf altes Script, Projektauftrag nur DE.
