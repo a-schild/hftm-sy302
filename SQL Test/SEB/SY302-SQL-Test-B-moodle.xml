@@ -1,0 +1,496 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="category">
+    <category><text>$course$/top/SY302 SQL-Test B (Veloverleih)</text></category>
+  </question>
+  <question type="description">
+    <name><text>B-0 Einleitung, Schema, Aufgabe 1</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>Hilfsmittel:</strong> Erlaubt sind HeidiSQL mit Ihrer eigenen MariaDB, ein A4-Blatt und die «SQL CheatChart». Kommunikation mit anderen Personen oder betrügerische Aktivitäten werden mit der Note 1.0 sanktioniert. Dauer: 60 Minuten, 100 Punkte.</p><p><em><strong>Moyens auxiliaires :</strong> HeidiSQL avec votre propre MariaDB, une feuille A4 et le « SQL CheatChart » sont autorisés. Communiquer avec d'autres personnes ou se livrer à des activités frauduleuses est sanctionné par la note 1.0. Durée : 60 minutes, 100 points.</em></p><p>Die Datenbank <code>bikerental</code> gehört zu einem Veloverleih. Unten ist das logische Datenbankschema mit allen Datentypen.</p><p><em>La base de données <code>bikerental</code> appartient à une location de vélos. Ci-dessous le schéma logique avec tous les types de données.</em></p><p><strong>customer</strong> – Kunden / <em>clients</em></p><table border="1" cellpadding="3" style="border-collapse:collapse"><tr><th>Spalte / <em>colonne</em></th><th>Typ / <em>type</em></th><th></th></tr><tr><td>customer_id</td><td>INT</td><td>PK</td></tr><tr><td>firstname</td><td>VARCHAR(30)</td><td>NOT NULL</td></tr><tr><td>lastname</td><td>VARCHAR(30)</td><td>NOT NULL</td></tr><tr><td>address</td><td>VARCHAR(30)</td><td></td></tr><tr><td>mobilephone</td><td>VARCHAR(15)</td><td>NOT NULL</td></tr><tr><td>zip</td><td>VARCHAR(10)</td><td>NOT NULL</td></tr><tr><td>city</td><td>VARCHAR(30)</td><td>NOT NULL</td></tr></table><p><strong>bike</strong> – Velos / <em>vélos</em></p><table border="1" cellpadding="3" style="border-collapse:collapse"><tr><th>Spalte / <em>colonne</em></th><th>Typ / <em>type</em></th><th></th></tr><tr><td>bike_id</td><td>INT</td><td>PK</td></tr><tr><td>framenumber</td><td>VARCHAR(20)</td><td>NOT NULL (Rahmennummer / <em>numéro de cadre</em>)</td></tr><tr><td>biketype</td><td>VARCHAR(20)</td><td>'E-Bike', 'City', 'Mountain'</td></tr><tr><td>brand</td><td>VARCHAR(20)</td><td></td></tr><tr><td>color</td><td>VARCHAR(20)</td><td></td></tr><tr><td>inventorynumber</td><td>VARCHAR(10)</td><td>Inventarnummer / <em>numéro d'inventaire</em></td></tr></table><p><strong>bikerental</strong> – Ausleihen / <em>locations</em></p><table border="1" cellpadding="3" style="border-collapse:collapse"><tr><th>Spalte / <em>colonne</em></th><th>Typ / <em>type</em></th><th></th></tr><tr><td>customer_id</td><td>INT</td><td>PK, FK → customer</td></tr><tr><td>bike_id</td><td>INT</td><td>PK, FK → bike</td></tr><tr><td>startrental</td><td>DATE</td><td>PK</td></tr><tr><td>endrental</td><td>DATE</td><td>NULL = noch ausgeliehen / <em>encore loué</em></td></tr><tr><td>startkmcounter</td><td>INT</td><td></td></tr><tr><td>endkmcounter</td><td>INT</td><td></td></tr><tr><td>price</td><td>DECIMAL(8,2)</td><td>Mietpreis CHF / <em>prix de location CHF</em></td></tr><tr><td>remarks</td><td>VARCHAR(4096)</td><td></td></tr></table><p><strong>bikerepair</strong> – Reparaturen / <em>réparations</em></p><table border="1" cellpadding="3" style="border-collapse:collapse"><tr><th>Spalte / <em>colonne</em></th><th>Typ / <em>type</em></th><th></th></tr><tr><td>bikerepair_id</td><td>INT</td><td>PK</td></tr><tr><td>bike_id</td><td>INT</td><td>PK, FK → bike</td></tr><tr><td>repairstart</td><td>DATE</td><td>NOT NULL</td></tr><tr><td>repairend</td><td>DATE</td><td></td></tr><tr><td>repaircosts</td><td>DECIMAL(8,2)</td><td></td></tr><tr><td>warrantyrepair</td><td>BOOLEAN</td><td>Garantiefall / <em>cas de garantie</em></td></tr><tr><td>repairreason</td><td>VARCHAR(4096)</td><td></td></tr></table><p>Beziehungen / <em>relations</em> : customer 1 – n bikerental n – 1 bike 1 – n bikerepair</p><h4>Aufgabe 1 / <em>Tâche 1</em></h4><p>Laden Sie <a href="@@PLUGINFILE@@/BikeRental%20Schema%20and%20Data.sql">BikeRental Schema and Data.sql</a> herunter (oder kopieren Sie das Script unten) und führen Sie es in HeidiSQL aus, so dass die Datenbank in Ihrem MariaDB / MySQL Server erstellt wird.</p><p><em>Téléchargez le fichier ci-dessus (ou copiez le script ci-dessous) et exécutez-le dans HeidiSQL pour que la base de données soit créée dans votre serveur MariaDB / MySQL.</em></p><p>Schreiben Sie Ihre Lösungen zu den Aufgaben 2–5 in die Antwortfelder. Testen Sie die Statements in HeidiSQL und kopieren Sie sie hierher. Abgegeben wird nur, was in Moodle steht.</p><p><em>Écrivez vos solutions aux exercices 2–5 dans les champs de réponse. Testez les commandes dans HeidiSQL et copiez-les ici. Seul ce qui figure dans Moodle est évalué.</em></p><pre>-- --------------------------------------------------------
+-- SY302 Datenbanken - SQL-Test (Variante B)
+-- Datenbank eines Veloverleihs / Base de donnees d&#x27;une location de velos
+-- MariaDB / MySQL
+-- --------------------------------------------------------
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET NAMES utf8 */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+
+DROP DATABASE IF EXISTS `bikerental`;
+CREATE DATABASE IF NOT EXISTS `bikerental` /*!40100 DEFAULT CHARACTER SET utf8mb4 */;
+USE `bikerental`;
+
+-- ------------------------------------------------ customer
+DROP TABLE IF EXISTS `customer`;
+CREATE TABLE IF NOT EXISTS `customer` (
+  `customer_id` int(11) NOT NULL,
+  `firstname` varchar(30) NOT NULL,
+  `lastname` varchar(30) NOT NULL,
+  `address` varchar(30) DEFAULT NULL,
+  `mobilephone` varchar(15) NOT NULL,
+  `zip` varchar(10) NOT NULL,
+  `city` varchar(30) NOT NULL,
+  PRIMARY KEY (`customer_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `customer` (`customer_id`, `firstname`, `lastname`, `address`, `mobilephone`, `zip`, `city`) VALUES
+	(301, &#x27;Laura&#x27;, &#x27;Meier&#x27;, &#x27;Bahnhofstrasse 12&#x27;, &#x27;079-1112233&#x27;, &#x27;2540&#x27;, &#x27;Grenchen&#x27;),
+	(302, &#x27;Lucas&#x27;, &#x27;Favre&#x27;, &#x27;Rue du Lac 5&#x27;, &#x27;078-2223344&#x27;, &#x27;2000&#x27;, &#x27;Neuchatel&#x27;),
+	(303, &#x27;Nina&#x27;, &#x27;Keller&#x27;, &#x27;Hauptgasse 7&#x27;, &#x27;076-3334455&#x27;, &#x27;4500&#x27;, &#x27;Solothurn&#x27;),
+	(304, &#x27;Marc&#x27;, &#x27;Rochat&#x27;, &#x27;Rue Centrale 18&#x27;, &#x27;079-4445566&#x27;, &#x27;2502&#x27;, &#x27;Biel/Bienne&#x27;),
+	(305, &#x27;Sophie&#x27;, &#x27;Baumann&#x27;, &#x27;Dorfstrasse 3&#x27;, &#x27;077-5556677&#x27;, &#x27;3400&#x27;, &#x27;Burgdorf&#x27;),
+	(306, &#x27;Thomas&#x27;, &#x27;Girard&#x27;, &#x27;Chemin Vert 9&#x27;, &#x27;078-6667788&#x27;, &#x27;1700&#x27;, &#x27;Fribourg&#x27;);
+
+-- ------------------------------------------------ bike
+DROP TABLE IF EXISTS `bike`;
+CREATE TABLE IF NOT EXISTS `bike` (
+  `bike_id` int(11) NOT NULL,
+  `framenumber` varchar(20) NOT NULL,
+  `biketype` varchar(20) DEFAULT NULL,
+  `brand` varchar(20) DEFAULT NULL,
+  `color` varchar(20) DEFAULT NULL,
+  `inventorynumber` varchar(10) DEFAULT NULL,
+  PRIMARY KEY (`bike_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `bike` (`bike_id`, `framenumber`, `biketype`, `brand`, `color`, `inventorynumber`) VALUES
+	(1, &#x27;FR100201&#x27;, &#x27;E-Bike&#x27;, &#x27;Flyer&#x27;, &#x27;Black&#x27;, &#x27;VB-1001&#x27;),
+	(2, &#x27;FR100202&#x27;, &#x27;E-Bike&#x27;, &#x27;Flyer&#x27;, &#x27;Grey&#x27;, &#x27;VB-1002&#x27;),
+	(3, &#x27;FR200310&#x27;, &#x27;City&#x27;, &#x27;Villiger&#x27;, &#x27;Green&#x27;, &#x27;VB-1003&#x27;),
+	(4, &#x27;FR300420&#x27;, &#x27;Mountain&#x27;, &#x27;Scott&#x27;, &#x27;Red&#x27;, &#x27;VB-1004&#x27;),
+	(5, &#x27;FR100203&#x27;, &#x27;E-Bike&#x27;, &#x27;Stromer&#x27;, &#x27;Black&#x27;, &#x27;VB-1005&#x27;),
+	(6, &#x27;FR200311&#x27;, &#x27;City&#x27;, &#x27;Villiger&#x27;, &#x27;White&#x27;, &#x27;VB-1006&#x27;),
+	(7, &#x27;FR300421&#x27;, &#x27;Mountain&#x27;, &#x27;Scott&#x27;, &#x27;Blue&#x27;, &#x27;VB-1007&#x27;),
+	(8, &#x27;FR100204&#x27;, &#x27;E-Bike&#x27;, &#x27;Stromer&#x27;, &#x27;Grey&#x27;, &#x27;VB-1008&#x27;);
+
+-- ------------------------------------------------ bikerental
+DROP TABLE IF EXISTS `bikerental`;
+CREATE TABLE IF NOT EXISTS `bikerental` (
+  `customer_id` int(11) NOT NULL,
+  `bike_id` int(11) NOT NULL,
+  `startrental` date NOT NULL,
+  `endrental` date DEFAULT NULL,
+  `startkmcounter` int(11) DEFAULT NULL,
+  `endkmcounter` int(11) DEFAULT NULL,
+  `price` decimal(8,2) DEFAULT NULL,
+  `remarks` varchar(4096) DEFAULT NULL,
+  PRIMARY KEY (`customer_id`,`bike_id`,`startrental`),
+  KEY `fk_bikerental_bike` (`bike_id`),
+  CONSTRAINT `fk_bikerental_customer` FOREIGN KEY (`customer_id`) REFERENCES `customer` (`customer_id`),
+  CONSTRAINT `fk_bikerental_bike` FOREIGN KEY (`bike_id`) REFERENCES `bike` (`bike_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `bikerental` (`customer_id`, `bike_id`, `startrental`, `endrental`, `startkmcounter`, `endkmcounter`, `price`, `remarks`) VALUES
+	(301, 1, &#x27;2025-06-02&#x27;, &#x27;2025-06-04&#x27;, 1200, 1310, 90.00, NULL),
+	(302, 3, &#x27;2025-06-07&#x27;, &#x27;2025-06-07&#x27;, 540, 565, 25.00, NULL),
+	(302, 1, &#x27;2025-06-14&#x27;, &#x27;2025-06-15&#x27;, 1310, 1390, 60.00, &#x27;Battery charger missing&#x27;),
+	(303, 4, &#x27;2025-07-01&#x27;, &#x27;2025-07-05&#x27;, 800, 950, 120.00, &#x27;Muddy, needs cleaning&#x27;),
+	(304, 2, &#x27;2025-07-10&#x27;, NULL, 2300, NULL, NULL, NULL),
+	(305, 4, &#x27;2025-07-12&#x27;, NULL, 950, NULL, NULL, NULL),
+	(306, 1, &#x27;2025-07-20&#x27;, &#x27;2025-07-21&#x27;, 1390, 1450, 60.00, NULL),
+	(303, 3, &#x27;2025-08-03&#x27;, &#x27;2025-08-05&#x27;, 565, 610, 50.00, NULL);
+
+-- ------------------------------------------------ bikerepair
+DROP TABLE IF EXISTS `bikerepair`;
+CREATE TABLE IF NOT EXISTS `bikerepair` (
+  `bikerepair_id` int(11) NOT NULL,
+  `bike_id` int(11) NOT NULL,
+  `repairstart` date NOT NULL,
+  `repairend` date DEFAULT NULL,
+  `repaircosts` decimal(8,2) DEFAULT NULL,
+  `warrantyrepair` tinyint(1) DEFAULT NULL,
+  `repairreason` varchar(4096) DEFAULT NULL,
+  PRIMARY KEY (`bikerepair_id`,`bike_id`),
+  KEY `fk_bikerepair_bike` (`bike_id`),
+  CONSTRAINT `fk_bikerepair_bike` FOREIGN KEY (`bike_id`) REFERENCES `bike` (`bike_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT INTO `bikerepair` (`bikerepair_id`, `bike_id`, `repairstart`, `repairend`, `repaircosts`, `warrantyrepair`, `repairreason`) VALUES
+	(401, 1, &#x27;2025-05-20&#x27;, &#x27;2025-05-22&#x27;, 80.00, 0, &#x27;Annual service&#x27;),
+	(402, 2, &#x27;2025-04-10&#x27;, &#x27;2025-04-18&#x27;, NULL, 1, &#x27;Motor replaced (warranty)&#x27;),
+	(403, 4, &#x27;2025-07-06&#x27;, &#x27;2025-07-08&#x27;, 145.50, 0, &#x27;Brake pads and chain&#x27;),
+	(404, 3, &#x27;2025-05-02&#x27;, &#x27;2025-05-03&#x27;, 35.00, 0, &#x27;Flat tyre&#x27;),
+	(405, 6, &#x27;2025-08-11&#x27;, NULL, NULL, 0, &#x27;Gear shifter check&#x27;);
+
+/*!40014 SET FOREIGN_KEY_CHECKS=IFNULL(@OLD_FOREIGN_KEY_CHECKS, 1) */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;</pre>]]></text>
+      <file name="BikeRental Schema and Data.sql" path="/" encoding="base64">LS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KLS0gU1kzMDIgRGF0ZW5iYW5rZW4gLSBTUUwtVGVzdCAoVmFyaWFudGUgQikKLS0gRGF0ZW5iYW5rIGVpbmVzIFZlbG92ZXJsZWlocyAvIEJhc2UgZGUgZG9ubmVlcyBkJ3VuZSBsb2NhdGlvbiBkZSB2ZWxvcwotLSBNYXJpYURCIC8gTXlTUUwKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KCi8qITQwMTAxIFNFVCBAT0xEX0NIQVJBQ1RFUl9TRVRfQ0xJRU5UPUBAQ0hBUkFDVEVSX1NFVF9DTElFTlQgKi87Ci8qITQwMTAxIFNFVCBOQU1FUyB1dGY4ICovOwovKiE1MDUwMyBTRVQgTkFNRVMgdXRmOG1iNCAqLzsKLyohNDAwMTQgU0VUIEBPTERfRk9SRUlHTl9LRVlfQ0hFQ0tTPUBARk9SRUlHTl9LRVlfQ0hFQ0tTLCBGT1JFSUdOX0tFWV9DSEVDS1M9MCAqLzsKCkRST1AgREFUQUJBU0UgSUYgRVhJU1RTIGBiaWtlcmVudGFsYDsKQ1JFQVRFIERBVEFCQVNFIElGIE5PVCBFWElTVFMgYGJpa2VyZW50YWxgIC8qITQwMTAwIERFRkFVTFQgQ0hBUkFDVEVSIFNFVCB1dGY4bWI0ICovOwpVU0UgYGJpa2VyZW50YWxgOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIGN1c3RvbWVyCkRST1AgVEFCTEUgSUYgRVhJU1RTIGBjdXN0b21lcmA7CkNSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIGBjdXN0b21lcmAgKAogIGBjdXN0b21lcl9pZGAgaW50KDExKSBOT1QgTlVMTCwKICBgZmlyc3RuYW1lYCB2YXJjaGFyKDMwKSBOT1QgTlVMTCwKICBgbGFzdG5hbWVgIHZhcmNoYXIoMzApIE5PVCBOVUxMLAogIGBhZGRyZXNzYCB2YXJjaGFyKDMwKSBERUZBVUxUIE5VTEwsCiAgYG1vYmlsZXBob25lYCB2YXJjaGFyKDE1KSBOT1QgTlVMTCwKICBgemlwYCB2YXJjaGFyKDEwKSBOT1QgTlVMTCwKICBgY2l0eWAgdmFyY2hhcigzMCkgTk9UIE5VTEwsCiAgUFJJTUFSWSBLRVkgKGBjdXN0b21lcl9pZGApCikgRU5HSU5FPUlubm9EQiBERUZBVUxUIENIQVJTRVQ9dXRmOG1iNDsKCklOU0VSVCBJTlRPIGBjdXN0b21lcmAgKGBjdXN0b21lcl9pZGAsIGBmaXJzdG5hbWVgLCBgbGFzdG5hbWVgLCBgYWRkcmVzc2AsIGBtb2JpbGVwaG9uZWAsIGB6aXBgLCBgY2l0eWApIFZBTFVFUwoJKDMwMSwgJ0xhdXJhJywgJ01laWVyJywgJ0JhaG5ob2ZzdHJhc3NlIDEyJywgJzA3OS0xMTEyMjMzJywgJzI1NDAnLCAnR3JlbmNoZW4nKSwKCSgzMDIsICdMdWNhcycsICdGYXZyZScsICdSdWUgZHUgTGFjIDUnLCAnMDc4LTIyMjMzNDQnLCAnMjAwMCcsICdOZXVjaGF0ZWwnKSwKCSgzMDMsICdOaW5hJywgJ0tlbGxlcicsICdIYXVwdGdhc3NlIDcnLCAnMDc2LTMzMzQ0NTUnLCAnNDUwMCcsICdTb2xvdGh1cm4nKSwKCSgzMDQsICdNYXJjJywgJ1JvY2hhdCcsICdSdWUgQ2VudHJhbGUgMTgnLCAnMDc5LTQ0NDU1NjYnLCAnMjUwMicsICdCaWVsL0JpZW5uZScpLAoJKDMwNSwgJ1NvcGhpZScsICdCYXVtYW5uJywgJ0RvcmZzdHJhc3NlIDMnLCAnMDc3LTU1NTY2NzcnLCAnMzQwMCcsICdCdXJnZG9yZicpLAoJKDMwNiwgJ1Rob21hcycsICdHaXJhcmQnLCAnQ2hlbWluIFZlcnQgOScsICcwNzgtNjY2Nzc4OCcsICcxNzAwJywgJ0ZyaWJvdXJnJyk7CgotLSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0gYmlrZQpEUk9QIFRBQkxFIElGIEVYSVNUUyBgYmlrZWA7CkNSRUFURSBUQUJMRSBJRiBOT1QgRVhJU1RTIGBiaWtlYCAoCiAgYGJpa2VfaWRgIGludCgxMSkgTk9UIE5VTEwsCiAgYGZyYW1lbnVtYmVyYCB2YXJjaGFyKDIwKSBOT1QgTlVMTCwKICBgYmlrZXR5cGVgIHZhcmNoYXIoMjApIERFRkFVTFQgTlVMTCwKICBgYnJhbmRgIHZhcmNoYXIoMjApIERFRkFVTFQgTlVMTCwKICBgY29sb3JgIHZhcmNoYXIoMjApIERFRkFVTFQgTlVMTCwKICBgaW52ZW50b3J5bnVtYmVyYCB2YXJjaGFyKDEwKSBERUZBVUxUIE5VTEwsCiAgUFJJTUFSWSBLRVkgKGBiaWtlX2lkYCkKKSBFTkdJTkU9SW5ub0RCIERFRkFVTFQgQ0hBUlNFVD11dGY4bWI0OwoKSU5TRVJUIElOVE8gYGJpa2VgIChgYmlrZV9pZGAsIGBmcmFtZW51bWJlcmAsIGBiaWtldHlwZWAsIGBicmFuZGAsIGBjb2xvcmAsIGBpbnZlbnRvcnludW1iZXJgKSBWQUxVRVMKCSgxLCAnRlIxMDAyMDEnLCAnRS1CaWtlJywgJ0ZseWVyJywgJ0JsYWNrJywgJ1ZCLTEwMDEnKSwKCSgyLCAnRlIxMDAyMDInLCAnRS1CaWtlJywgJ0ZseWVyJywgJ0dyZXknLCAnVkItMTAwMicpLAoJKDMsICdGUjIwMDMxMCcsICdDaXR5JywgJ1ZpbGxpZ2VyJywgJ0dyZWVuJywgJ1ZCLTEwMDMnKSwKCSg0LCAnRlIzMDA0MjAnLCAnTW91bnRhaW4nLCAnU2NvdHQnLCAnUmVkJywgJ1ZCLTEwMDQnKSwKCSg1LCAnRlIxMDAyMDMnLCAnRS1CaWtlJywgJ1N0cm9tZXInLCAnQmxhY2snLCAnVkItMTAwNScpLAoJKDYsICdGUjIwMDMxMScsICdDaXR5JywgJ1ZpbGxpZ2VyJywgJ1doaXRlJywgJ1ZCLTEwMDYnKSwKCSg3LCAnRlIzMDA0MjEnLCAnTW91bnRhaW4nLCAnU2NvdHQnLCAnQmx1ZScsICdWQi0xMDA3JyksCgkoOCwgJ0ZSMTAwMjA0JywgJ0UtQmlrZScsICdTdHJvbWVyJywgJ0dyZXknLCAnVkItMTAwOCcpOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIGJpa2VyZW50YWwKRFJPUCBUQUJMRSBJRiBFWElTVFMgYGJpa2VyZW50YWxgOwpDUkVBVEUgVEFCTEUgSUYgTk9UIEVYSVNUUyBgYmlrZXJlbnRhbGAgKAogIGBjdXN0b21lcl9pZGAgaW50KDExKSBOT1QgTlVMTCwKICBgYmlrZV9pZGAgaW50KDExKSBOT1QgTlVMTCwKICBgc3RhcnRyZW50YWxgIGRhdGUgTk9UIE5VTEwsCiAgYGVuZHJlbnRhbGAgZGF0ZSBERUZBVUxUIE5VTEwsCiAgYHN0YXJ0a21jb3VudGVyYCBpbnQoMTEpIERFRkFVTFQgTlVMTCwKICBgZW5ka21jb3VudGVyYCBpbnQoMTEpIERFRkFVTFQgTlVMTCwKICBgcHJpY2VgIGRlY2ltYWwoOCwyKSBERUZBVUxUIE5VTEwsCiAgYHJlbWFya3NgIHZhcmNoYXIoNDA5NikgREVGQVVMVCBOVUxMLAogIFBSSU1BUlkgS0VZIChgY3VzdG9tZXJfaWRgLGBiaWtlX2lkYCxgc3RhcnRyZW50YWxgKSwKICBLRVkgYGZrX2Jpa2VyZW50YWxfYmlrZWAgKGBiaWtlX2lkYCksCiAgQ09OU1RSQUlOVCBgZmtfYmlrZXJlbnRhbF9jdXN0b21lcmAgRk9SRUlHTiBLRVkgKGBjdXN0b21lcl9pZGApIFJFRkVSRU5DRVMgYGN1c3RvbWVyYCAoYGN1c3RvbWVyX2lkYCksCiAgQ09OU1RSQUlOVCBgZmtfYmlrZXJlbnRhbF9iaWtlYCBGT1JFSUdOIEtFWSAoYGJpa2VfaWRgKSBSRUZFUkVOQ0VTIGBiaWtlYCAoYGJpa2VfaWRgKQopIEVOR0lORT1Jbm5vREIgREVGQVVMVCBDSEFSU0VUPXV0ZjhtYjQ7CgpJTlNFUlQgSU5UTyBgYmlrZXJlbnRhbGAgKGBjdXN0b21lcl9pZGAsIGBiaWtlX2lkYCwgYHN0YXJ0cmVudGFsYCwgYGVuZHJlbnRhbGAsIGBzdGFydGttY291bnRlcmAsIGBlbmRrbWNvdW50ZXJgLCBgcHJpY2VgLCBgcmVtYXJrc2ApIFZBTFVFUwoJKDMwMSwgMSwgJzIwMjUtMDYtMDInLCAnMjAyNS0wNi0wNCcsIDEyMDAsIDEzMTAsIDkwLjAwLCBOVUxMKSwKCSgzMDIsIDMsICcyMDI1LTA2LTA3JywgJzIwMjUtMDYtMDcnLCA1NDAsIDU2NSwgMjUuMDAsIE5VTEwpLAoJKDMwMiwgMSwgJzIwMjUtMDYtMTQnLCAnMjAyNS0wNi0xNScsIDEzMTAsIDEzOTAsIDYwLjAwLCAnQmF0dGVyeSBjaGFyZ2VyIG1pc3NpbmcnKSwKCSgzMDMsIDQsICcyMDI1LTA3LTAxJywgJzIwMjUtMDctMDUnLCA4MDAsIDk1MCwgMTIwLjAwLCAnTXVkZHksIG5lZWRzIGNsZWFuaW5nJyksCgkoMzA0LCAyLCAnMjAyNS0wNy0xMCcsIE5VTEwsIDIzMDAsIE5VTEwsIE5VTEwsIE5VTEwpLAoJKDMwNSwgNCwgJzIwMjUtMDctMTInLCBOVUxMLCA5NTAsIE5VTEwsIE5VTEwsIE5VTEwpLAoJKDMwNiwgMSwgJzIwMjUtMDctMjAnLCAnMjAyNS0wNy0yMScsIDEzOTAsIDE0NTAsIDYwLjAwLCBOVUxMKSwKCSgzMDMsIDMsICcyMDI1LTA4LTAzJywgJzIwMjUtMDgtMDUnLCA1NjUsIDYxMCwgNTAuMDAsIE5VTEwpOwoKLS0gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tIGJpa2VyZXBhaXIKRFJPUCBUQUJMRSBJRiBFWElTVFMgYGJpa2VyZXBhaXJgOwpDUkVBVEUgVEFCTEUgSUYgTk9UIEVYSVNUUyBgYmlrZXJlcGFpcmAgKAogIGBiaWtlcmVwYWlyX2lkYCBpbnQoMTEpIE5PVCBOVUxMLAogIGBiaWtlX2lkYCBpbnQoMTEpIE5PVCBOVUxMLAogIGByZXBhaXJzdGFydGAgZGF0ZSBOT1QgTlVMTCwKICBgcmVwYWlyZW5kYCBkYXRlIERFRkFVTFQgTlVMTCwKICBgcmVwYWlyY29zdHNgIGRlY2ltYWwoOCwyKSBERUZBVUxUIE5VTEwsCiAgYHdhcnJhbnR5cmVwYWlyYCB0aW55aW50KDEpIERFRkFVTFQgTlVMTCwKICBgcmVwYWlycmVhc29uYCB2YXJjaGFyKDQwOTYpIERFRkFVTFQgTlVMTCwKICBQUklNQVJZIEtFWSAoYGJpa2VyZXBhaXJfaWRgLGBiaWtlX2lkYCksCiAgS0VZIGBma19iaWtlcmVwYWlyX2Jpa2VgIChgYmlrZV9pZGApLAogIENPTlNUUkFJTlQgYGZrX2Jpa2VyZXBhaXJfYmlrZWAgRk9SRUlHTiBLRVkgKGBiaWtlX2lkYCkgUkVGRVJFTkNFUyBgYmlrZWAgKGBiaWtlX2lkYCkKKSBFTkdJTkU9SW5ub0RCIERFRkFVTFQgQ0hBUlNFVD11dGY4bWI0OwoKSU5TRVJUIElOVE8gYGJpa2VyZXBhaXJgIChgYmlrZXJlcGFpcl9pZGAsIGBiaWtlX2lkYCwgYHJlcGFpcnN0YXJ0YCwgYHJlcGFpcmVuZGAsIGByZXBhaXJjb3N0c2AsIGB3YXJyYW50eXJlcGFpcmAsIGByZXBhaXJyZWFzb25gKSBWQUxVRVMKCSg0MDEsIDEsICcyMDI1LTA1LTIwJywgJzIwMjUtMDUtMjInLCA4MC4wMCwgMCwgJ0FubnVhbCBzZXJ2aWNlJyksCgkoNDAyLCAyLCAnMjAyNS0wNC0xMCcsICcyMDI1LTA0LTE4JywgTlVMTCwgMSwgJ01vdG9yIHJlcGxhY2VkICh3YXJyYW50eSknKSwKCSg0MDMsIDQsICcyMDI1LTA3LTA2JywgJzIwMjUtMDctMDgnLCAxNDUuNTAsIDAsICdCcmFrZSBwYWRzIGFuZCBjaGFpbicpLAoJKDQwNCwgMywgJzIwMjUtMDUtMDInLCAnMjAyNS0wNS0wMycsIDM1LjAwLCAwLCAnRmxhdCB0eXJlJyksCgkoNDA1LCA2LCAnMjAyNS0wOC0xMScsIE5VTEwsIE5VTEwsIDAsICdHZWFyIHNoaWZ0ZXIgY2hlY2snKTsKCi8qITQwMDE0IFNFVCBGT1JFSUdOX0tFWV9DSEVDS1M9SUZOVUxMKEBPTERfRk9SRUlHTl9LRVlfQ0hFQ0tTLCAxKSAqLzsKLyohNDAxMDEgU0VUIENIQVJBQ1RFUl9TRVRfQ0xJRU5UPUBPTERfQ0hBUkFDVEVSX1NFVF9DTElFTlQgKi87Cg==</file>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>0</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-0</idnumber>
+  </question>
+  <question type="essay">
+    <name><text>2.1 Count rows</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>2.1 Count rows</strong> [5 Punkte / <em>points</em>]</p><p>Schreiben Sie das SQL-Statement, um die Anzahl der Velos (bike) zu ermitteln.</p><p><em>Écrivez la commande SQL pour déterminer le nombre de vélos (bike).</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-2.1</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>5</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<p><strong>Resultat:</strong> 8</p><pre>SELECT COUNT(*) FROM bike;</pre>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>2.2 Count rows</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>2.2 Count rows</strong> [5 Punkte / <em>points</em>]</p><p>Schreiben Sie das SQL-Statement, um die Anzahl der E-Bikes (biketype = 'E-Bike') zu ermitteln.</p><p><em>Écrivez la commande SQL pour déterminer le nombre de vélos électriques (biketype = 'E-Bike').</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-2.2</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>5</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<p><strong>Resultat:</strong> 4</p><pre>SELECT COUNT(*) FROM bike WHERE biketype = &#x27;E-Bike&#x27;;</pre>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>2.3 Find data</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>2.3 Find data</strong> [5 Punkte / <em>points</em>]</p><p>Schreiben Sie das SQL-Statement, um alle Velos aufzulisten, die noch nie ausgeliehen wurden.</p><p><em>Écrivez la commande SQL pour lister tous les vélos qui n'ont jamais été loués.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-2.3</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>8</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<p><strong>Resultat:</strong> bike_id 5, 6, 7, 8</p><pre>SELECT * FROM bike
+WHERE bike_id NOT IN (SELECT bike_id FROM bikerental);
+
+-- oder
+SELECT b.* FROM bike b
+LEFT JOIN bikerental r ON r.bike_id = b.bike_id
+WHERE r.bike_id IS NULL;</pre><p>INNER JOIN / falsche Logik: max. 2 Punkte.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>2.4 Sum</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>2.4 Sum</strong> [5 Punkte / <em>points</em>]</p><p>Wie viel Mietertrag (price) wurde mit allen Ausleihen insgesamt eingenommen?</p><p><em>Quel est le revenu total de location (price) de toutes les locations ?</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-2.4</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>5</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<p><strong>Resultat:</strong> 405.00</p><pre>SELECT SUM(price) FROM bikerental;</pre>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>2.5 Average</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>2.5 Average</strong> [5 Punkte / <em>points</em>]</p><p>Wie viele Kilometer wurden im Schnitt pro abgeschlossener Ausleihe gefahren?</p><p><em>Combien de kilomètres ont été parcourus en moyenne par location terminée ?</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-2.5</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>5</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<p><strong>Resultat:</strong> 78.3333 (470 km / 6 Ausleihen)</p><pre>SELECT AVG(endkmcounter - startkmcounter) FROM bikerental
+WHERE endkmcounter IS NOT NULL;</pre><p>WHERE ist optional, AVG() ignoriert NULL.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>3.1 JOIN two tables</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>3.1 JOIN two tables</strong> [10 Punkte / <em>points</em>]</p><p>Schreiben Sie das SQL-Statement, um alle Velos aufzulisten, inklusive allfälliger Reparaturen. Geben Sie die Felder framenumber, brand, biketype sowie repairstart, repaircosts und warrantyrepair aus, sortiert nach repairstart und brand.</p><p><em>Écrivez la commande SQL pour lister tous les vélos, y compris les éventuelles réparations. Affichez les champs framenumber, brand, biketype ainsi que repairstart, repaircosts et warrantyrepair, triés par repairstart et brand.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-3.1</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>10</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<p><strong>Resultat:</strong> 8 Zeilen, Velos 5, 7, 8 mit NULL</p><pre>SELECT b.framenumber, b.brand, b.biketype,
+       r.repairstart, r.repaircosts, r.warrantyrepair
+FROM bike b
+LEFT JOIN bikerepair r ON r.bike_id = b.bike_id
+ORDER BY r.repairstart, b.brand;</pre><p>INNER JOIN statt LEFT JOIN: max. 6 Punkte.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>3.2 JOIN 3 tables</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>3.2 JOIN 3 tables</strong> [10 Punkte / <em>points</em>]</p><p>Schreiben Sie das SQL-Statement, um alle Velos aufzulisten, die momentan ausgeliehen sind (noch kein endrental), inklusive Vorname und Nachname des Kunden sowie Inventarnummer (inventorynumber) und Typ des Velos.</p><p><em>Écrivez la commande SQL pour lister tous les vélos actuellement loués (pas encore de endrental), y compris le prénom et le nom du client ainsi que le numéro d'inventaire (inventorynumber) et le type du vélo.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-3.2</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>10</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<p><strong>Resultat:</strong> Marc Rochat (VB-1002, E-Bike), Sophie Baumann (VB-1004, Mountain)</p><pre>SELECT c.firstname, c.lastname, b.inventorynumber, b.biketype
+FROM bikerental r
+JOIN customer c ON c.customer_id = r.customer_id
+JOIN bike b ON b.bike_id = r.bike_id
+WHERE r.endrental IS NULL;</pre><p><code>= NULL</code> statt <code>IS NULL</code>: −3 Punkte.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>4.1 Insert new data</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>4.1 Insert new data</strong> [5 Punkte / <em>points</em>]</p><p>Schreiben Sie das SQL-Statement, um sich selbst als Kunde hinzuzufügen.</p><p><em>Écrivez la commande SQL pour vous ajouter comme client.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-4.1</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>8</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<pre>INSERT INTO customer (customer_id, firstname, lastname,
+                      address, mobilephone, zip, city)
+VALUES (307, &#x27;Max&#x27;, &#x27;Muster&#x27;,
+        &#x27;Sportstrasse 2&#x27;, &#x27;079-9998877&#x27;, &#x27;2540&#x27;, &#x27;Grenchen&#x27;);</pre><p>ID frei wählbar (kein AUTO_INCREMENT), alle NOT-NULL-Spalten gefüllt.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>4.2 Insert new data</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>4.2 Insert new data</strong> [5 Punkte / <em>points</em>]</p><p>Schreiben Sie das SQL-Statement, um für sich eine Ausleihe des Velos mit der Inventarnummer VB-1005 hinzuzufügen. Der Kilometerzähler steht bei 310 km.</p><p><em>Écrivez la commande SQL pour ajouter une location du vélo avec le numéro d'inventaire VB-1005 pour vous-même. Le compteur kilométrique indique 310 km.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-4.2</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>8</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<pre>INSERT INTO bikerental (customer_id, bike_id,
+                        startrental, startkmcounter)
+VALUES (307, 5, CURDATE(), 310);</pre><p>bike_id 5 direkt oder per Subquery über inventorynumber.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>4.3 Modify data</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>4.3 Modify data</strong> [5 Punkte / <em>points</em>]</p><p>Das Velo mit der Rahmennummer FR200311 wurde neu lackiert und ist jetzt 'Yellow'. Notieren Sie das UPDATE-Statement, um den Datenbankeintrag anzupassen.</p><p><em>Le vélo avec le numéro de cadre FR200311 a été repeint et il est maintenant 'Yellow'. Notez la commande UPDATE pour adapter l'entrée de la base de données.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-4.3</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>5</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<pre>UPDATE bike SET color = &#x27;Yellow&#x27; WHERE framenumber = &#x27;FR200311&#x27;;</pre><p>Ohne WHERE: 0 Punkte.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>4.4 Modify data</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>4.4 Modify data</strong> [5 Punkte / <em>points</em>]</p><p>Die Ausleihe des Velos mit ID 2 ist heute beendet worden. Der Kilometerzähler steht bei 2480 km, der Mietpreis beträgt CHF 150.–. Schreiben Sie den SQL-UPDATE-Befehl, um den Datenbankeintrag anzupassen.</p><p><em>La location du vélo avec l'ID 2 s'est terminée aujourd'hui. Le compteur indique 2480 km, le prix de location est de CHF 150.–. Écrivez la commande SQL UPDATE pour ajuster l'entrée dans la base de données.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-4.4</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>8</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<pre>UPDATE bikerental
+SET endrental = CURDATE(), endkmcounter = 2480, price = 150.00
+WHERE bike_id = 2 AND endrental IS NULL;</pre><p>Nur <code>WHERE bike_id = 2</code>: volle Punkte, Hinweis geben.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>4.5 Delete data</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>4.5 Delete data</strong> [5 Punkte / <em>points</em>]</p><p>Die Reparatur des Velos mit ID 6 vom 11. August 2025 wurde fälschlicherweise im System erfasst. Löschen Sie den Datensatz in der Tabelle bikerepair.</p><p><em>La réparation du vélo avec l'ID 6 du 11 août 2025 a été saisie par erreur dans le système. Supprimez l'enregistrement dans la table bikerepair.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>5</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-4.5</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>5</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<pre>DELETE FROM bikerepair
+WHERE bike_id = 6 AND repairstart = &#x27;2025-08-11&#x27;;
+
+-- oder
+DELETE FROM bikerepair WHERE bikerepair_id = 405;</pre><p>Ohne WHERE: 0 Punkte.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>5.1 Create access matrix</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>5.1 Create access matrix</strong> [15 Punkte / <em>points</em>]</p><p>Die drei Benutzergruppen <strong>Werkstatt</strong>, <strong>Verleihschalter</strong> und <strong>Buchhaltung</strong> haben unterschiedliche Zugriffsrechte:</p><ul><li>Werkstatt: Volle Rechte auf bike und bikerepair, kein Zugriff auf andere Tabellen</li><li>Verleihschalter: Volle Rechte auf customer und bikerental, Leserechte auf bike</li><li>Buchhaltung: Leserechte auf alle Tabellen</li></ul><p>Erstellen Sie die Zugriffs-/Berechtigungsmatrix dazu: als Tabelle im Antwortfeld oder als Datei (Excel, Bild, PDF).</p><p><em>Les trois groupes d'utilisateurs <strong>atelier</strong>, <strong>guichet de location</strong> et <strong>comptabilité</strong> ont des droits d'accès différents :</em></p><ul><li><em>Atelier : droits complets sur bike et bikerepair, pas d'accès aux autres tables</em></li><li><em>Guichet de location : droits complets sur customer et bikerental, droits de lecture sur bike</em></li><li><em>Comptabilité : droits de lecture sur toutes les tables</em></li></ul><p><em>Établissez la matrice d'accès/d'autorisation : sous forme de tableau dans le champ de réponse ou de fichier (Excel, image, PDF).</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>15</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-5.1</idnumber>
+    <responseformat>editor</responseformat>
+    <responserequired>0</responserequired>
+    <responsefieldlines>12</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>1</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist>.xlsx,.ods,.csv,.png,.jpg,.pdf</filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<table border="1" cellpadding="3" style="border-collapse:collapse"><tr><th>Tabelle</th><th>Werkstatt</th><th>Verleihschalter</th><th>Buchhaltung</th></tr><tr><td>customer</td><td>–</td><td>S I U D</td><td>S</td></tr><tr><td>bike</td><td>S I U D</td><td>S</td><td>S</td></tr><tr><td>bikerental</td><td>–</td><td>S I U D</td><td>S</td></tr><tr><td>bikerepair</td><td>S I U D</td><td>–</td><td>S</td></tr></table><p>12 Felder je ~1 Punkt, +3 für Darstellung.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+  <question type="essay">
+    <name><text>5.2 Write DCL commands</text></name>
+    <questiontext format="html">
+      <text><![CDATA[<p><strong>5.2 Write DCL commands</strong> [15 Punkte / <em>points</em>]</p><p>Schreiben Sie die notwendigen GRANT-Befehle, um die oben definierte Berechtigungsmatrix umzusetzen.</p><p><em>Écrivez les commandes GRANT nécessaires pour mettre en œuvre la matrice d'autorisation définie ci-dessus.</em></p>]]></text>
+    </questiontext>
+    <generalfeedback format="html"><text></text></generalfeedback>
+    <defaultgrade>15</defaultgrade>
+    <penalty>0</penalty>
+    <hidden>0</hidden>
+    <idnumber>SQL-B-5.2</idnumber>
+    <responseformat>monospaced</responseformat>
+    <responserequired>1</responserequired>
+    <responsefieldlines>15</responsefieldlines>
+    <minwordlimit></minwordlimit>
+    <maxwordlimit></maxwordlimit>
+    <attachments>0</attachments>
+    <attachmentsrequired>0</attachmentsrequired>
+    <maxbytes>0</maxbytes>
+    <filetypeslist></filetypeslist>
+    <graderinfo format="html">
+      <text><![CDATA[<pre>CREATE ROLE werkstatt;
+CREATE ROLE verleihschalter;
+CREATE ROLE buchhaltung;
+GRANT SELECT, INSERT, UPDATE, DELETE ON bikerental.bike TO werkstatt;
+GRANT SELECT, INSERT, UPDATE, DELETE ON bikerental.bikerepair TO werkstatt;
+GRANT SELECT, INSERT, UPDATE, DELETE ON bikerental.customer TO verleihschalter;
+GRANT SELECT, INSERT, UPDATE, DELETE ON bikerental.bikerental TO verleihschalter;
+GRANT SELECT ON bikerental.bike TO verleihschalter;
+GRANT SELECT ON bikerental.* TO buchhaltung;</pre><p>Rollen oder direkt an Benutzer, ALL PRIVILEGES ok. Werkstatt 5, Verleihschalter 5, Buchhaltung 3, Syntax 2.</p>]]></text>
+    </graderinfo>
+    <responsetemplate format="html"><text></text></responsetemplate>
+  </question>
+</quiz>
